@@ -1,0 +1,164 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dceeff, #e9e2ff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+    text-align: center;
+    color: #263b80;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.language-row {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.language-row div {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#swapButton {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #e6eaff;
+    color: #263b80;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
+
+.character-count {
+    text-align: right;
+    color: #777;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.translate-btn, .clear-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 18px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.translate-btn {
+    background: #344fbd;
+    color: white;
+}
+
+.translate-btn:hover {
+    background: #253d9e;
+}
+
+.result-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+}
+
+#copyButton {
+    padding: 7px 14px;
+    background: #e6eaff;
+    color: #263b80;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.output-box {
+    min-height: 100px;
+    padding: 15px;
+    background: #f5f6fa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    color: #333;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.clear-btn {
+    background: #eeeeee;
+    color: #333;
+    margin-top: 12px;
+}
+
+#message {
+    text-align: center;
+    margin-top: 12px;
+    color: #344fbd;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 20px;
+    }
+
+    .language-row {
+        gap: 7px;
+    }
+
+    #swapButton {
+        padding: 9px;
+    }
+}

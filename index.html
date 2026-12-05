@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Translation Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Language Translation Tool</h1>
+        <p class="subtitle">Translate text from one language to another</p>
+
+        <div class="language-row">
+            <div>
+                <label for="sourceLanguage">From</label>
+                <select id="sourceLanguage">
+                    {% for name, code in languages.items() %}
+                    <option value="{{ code }}" {% if code == 'en' %}selected{% endif %}>
+                        {{ name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button id="swapButton" type="button" title="Swap languages">⇄</button>
+
+            <div>
+                <label for="targetLanguage">To</label>
+                <select id="targetLanguage">
+                    {% for name, code in languages.items() %}
+                    <option value="{{ code }}" {% if code == 'kn' %}selected{% endif %}>
+                        {{ name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <label for="inputText">Enter your text</label>
+        <textarea id="inputText" maxlength="500"
+            placeholder="Type or paste your text here..."></textarea>
+
+        <div class="character-count">
+            <span id="charCount">0</span>/500 characters
+        </div>
+
+        <button id="translateButton" class="translate-btn" type="button">
+            Translate
+        </button>
+
+        <div class="result-heading">
+            <label for="outputText">Translated text</label>
+            <button id="copyButton" type="button">Copy</button>
+        </div>
+
+        <div id="outputText" class="output-box">
+            Your translation will appear here...
+        </div>
+
+        <button id="clearButton" class="clear-btn" type="button">
+            Clear
+        </button>
+
+        <p id="message" role="status"></p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
